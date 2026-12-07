@@ -1,7 +1,7 @@
 # apple-calendar-event-parser
 IPA REST-API qui transforme les informations clés d'un évènement du Apple Calendar (titre, localisation, le start-time et les notes) en petit "morceaux" (pages) qui sont facilement affichables sur une Apple Watch.
 
-Cette IPA est (pour l'instant) uniquement optimiser pour les évènements de cours. 
+Cette IPA est (pour l'instant) uniquement optimiser pour les évènements académiques comme des cours. 
 
 ## Comment ça marche :
 
@@ -22,25 +22,25 @@ La fonction `parse_class_event`...
 title: Diagramme de séquence du fonctionnement de l'IPA
 ---
 sequenceDiagram
-    actor aw as Apple Watch<br/>(Swift App)
+    actor aw as Apple Watch<br/>(application ClearCue)
 
-    box Parser API (Hosted on Render)
+    box Parser API (Héberger sur Render)
         participant uvi as Uvicorn
         participant fast as FastAPI
         participant python as Parser Algorithm
     end
 
-    Note over uvi: Server boots up & opens network port
+    Note over uvi: Quand le serveur se reveille, uvicorn ouvre la « porte ».
 
     aw->>+uvi: POST /parse-event (Raw JSON)
-    uvi->>+fast: Forward raw HTTP request
+    uvi->>+fast: Redirige la requête HTTP
 
-    fast->>fast: Validate JSON & unpack into Python variables
+    fast->>fast: Valide le JSON & déballe en variables Python
     fast->>+python: parse_event(title, location, time, notes)
 
-    python-->>-fast: Return list of WatchPage dictionaries
-    fast-->>-uvi: Convert list back to JSON response
-    uvi-->>-aw: HTTP 200 OK (Final JSON pages)
+    python-->>-fast: Retourne une liste de pages
+    fast-->>-uvi: Convertie la liste en JSON pour envoyer une réponse HTTP
+    uvi-->>-aw: HTTP 200 OK (Pages finals)
 ```
 
 ## Contrat d'IPA :
